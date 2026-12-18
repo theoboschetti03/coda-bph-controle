@@ -6,7 +6,6 @@ require_once 'inc/page.inc.php';
 $page = new HTMLPage('Le jeu des allumettes');
 $nb_allumettes = 21;
 $take_allumettes = 0;
-$remaining_allumettes = &$nb_allumettes;
 $length = 3;
 
 function jouer(int $nb_jouées): string{
@@ -25,15 +24,35 @@ if($_SERVER["REQUEST_METHOD"] === "POST"){
 
 }
 
+function remain_allumettes(int $take_allumettes, int $nb_allumettes, int $length): int{
+    if ($length < 1 || $length > 3){
+        $take_allumettes = "";
+        $nb_allumettes = $nb_allumettes;
+    
+    } else if ($length === 1){
+        $take_allumettes++;
+        $nb_allumettes--;
+
+    } else if ($length === 2){
+        $take_allumettes+=2;
+        $nb_allumettes-=2;
+    } else if ($length === 3){
+        $take_allumettes +=3;
+        $nb_allumettes -=3;
+    }
+
+    return $nb_allumettes;
+}
 
 $jouées = jouer($length);
 
 
 $html = <<< HTML
-<form>
+<form metho ="POST" action ="/">
     <select name ="longueur">
         $jouées
     </select>
+    $nb_allumettes
 </form>
 HTML;
 
